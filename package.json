@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-hook-app",
-  "version": "1.4.1",
+  "version": "1.5.1",
   "description": "Discover hookable files for app.js in process.cwd() using rules and mappings from json-api-builder-input.",
   "type": "module",
   "bin": {
