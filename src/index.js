@@ -1,1 +1,1 @@
-export { checkHooks, checkHooks as default } from "./v1/index.js";
+export { checkHooks, checkHooks as default } from "./v3/index.js";
