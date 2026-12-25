@@ -10,15 +10,22 @@
         body { margin: 0; font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
         header { padding: 14px 24px; background: #fff; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
         .brand { font-weight: 700; color: #1d4ed8; text-decoration: none; }
-        nav { display: flex; gap: 16px; font-size: 14px; }
+        nav { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
         a { color: #1d4ed8; text-decoration: none; }
         a:hover { text-decoration: underline; }
-        main { max-width: 820px; margin: 40px auto; padding: 0 24px 64px; }
-        h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.02em; }
+        main { max-width: 860px; margin: 40px auto; padding: 0 24px 64px; }
+        h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; }
+        h2 { margin: 32px 0 10px; font-size: 20px; }
         p { color: #475569; }
         pre { background: #0f172a; color: #e2e8f0; padding: 16px 20px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; }
         code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
         pre code { background: transparent; padding: 0; color: inherit; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+        .card { display: block; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #fff; color: #0f172a; }
+        a.card:hover { border-color: #1d4ed8; background: #eff6ff; text-decoration: none; }
+        .card h3 { margin: 0 0 6px; font-size: 16px; color: #1d4ed8; }
+        .card p { margin: 0; font-size: 13.5px; }
+        footer { max-width: 860px; margin: 0 auto; padding: 18px 24px 40px; border-top: 1px solid #e2e8f0; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: #64748b; }
     </style>
 </head>
 
@@ -28,18 +35,56 @@
         <nav>
             <a href="https://www.npmjs.com/package/json-api-builder-hook-app" target="_blank" rel="noopener noreferrer">npm</a>
             <a href="https://github.com/keshavsoft/json-api-builder-hook-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://keshavsoft.github.io/json-api-builder-templates-app/" target="_blank" rel="noopener noreferrer">templates-app</a>
+            <a href="https://keshavsoft.github.io/json-api-builder-http/" target="_blank" rel="noopener noreferrer">Studio (http)</a>
         </nav>
     </header>
+
     <main>
-        <h1>json-api-builder-hook-app</h1>
-        <p>Discover hookable files for <code>app.js</code> directly in <code>process.cwd()</code>. All rules and mappings live inside <code>json-api-builder-input</code>.</p>
+        <h1>Hook files into <code>app.js</code>, automatically.</h1>
+        <p>Pass only <code>cwd</code> and <code>target</code>. Rules, mappings, and ESTree snippets all come straight from <code>json-api-builder-input</code> and print cleanly with <code>estree-printer</code>.</p>
+
         <pre><code>cd my-hono-api
 npx json-api-builder-hook-app</code></pre>
-        <h2>API</h2>
-        <pre><code>import { checkHooks } from "json-api-builder-hook-app";
 
-const result = checkHooks({ cwd: process.cwd(), target: "app.js" });</code></pre>
+        <h2>The 3-Stage Architecture (v7)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. discoverHooks</h3>
+                <p>Reads <code>app.js</code>, loads rules &amp; mappings, scans <code>cwd</code>, matches files, and checks exports.</p>
+            </div>
+            <div class="card">
+                <h3>2. applyHooks</h3>
+                <p>Prints common <code>crud/import.json</code> and per-folder <code>consume.json</code> ASTs in memory.</p>
+            </div>
+            <div class="card">
+                <h3>3. writeTargetApp</h3>
+                <p>Writes <code>app.js</code> once to disk only if new imports or routes were added.</p>
+            </div>
+        </div>
+
+        <h2>Ecosystem</h2>
+        <div class="grid">
+            <a class="card" href="https://keshavsoft.github.io/json-api-builder-templates-app/" target="_blank" rel="noopener noreferrer">
+                <h3>← json-api-builder-templates-app</h3>
+                <p>Previous step: place <code>routes.js</code> and CRUD handler files in <code>cwd</code>.</p>
+            </a>
+            <a class="card" href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">
+                <h3>json-api-builder-input</h3>
+                <p>Single Source of Truth for templates, snippets, mappings, and rules.</p>
+            </a>
+            <a class="card" href="https://keshavsoft.github.io/json-api-builder-http/" target="_blank" rel="noopener noreferrer">
+                <h3>json-api-builder-http →</h3>
+                <p>Full browser studio with CodeMirror 6 and live SSE terminal.</p>
+            </a>
+        </div>
     </main>
+
+    <footer>
+        <a href="https://www.npmjs.com/package/json-api-builder-hook-app" target="_blank" rel="noopener noreferrer">npm</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-hook-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/keshavsoft/estree-printer" target="_blank" rel="noopener noreferrer">estree-printer</a>
+    </footer>
 </body>
 
 </html>
