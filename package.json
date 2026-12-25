@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-hook-app",
-  "version": "1.5.1",
+  "version": "1.7.2",
   "description": "Discover hookable files for app.js in process.cwd() using rules and mappings from json-api-builder-input.",
   "type": "module",
   "bin": {
@@ -29,6 +29,7 @@
     "url": "https://github.com/keshavsoft/json-api-builder-hook-app/issues"
   },
   "dependencies": {
-    "json-api-builder-input": "^1.15.1"
+    "estree-printer": "^1.4.2",
+    "json-api-builder-input": "^1.15.3"
   }
 }
