@@ -1,6 +1,6 @@
 # json-api-builder-hook-app
 
-[![npm version](https://img.shields.io/npm/v/json-api-builder-hook-app)](https://www.npmjs.com/package/json-api-builder-hook-app) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-hook-app/)
+[![npm version](https://badge.fury.io/js/json-api-builder-hook-app.svg)](https://www.npmjs.com/package/json-api-builder-hook-app) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-hook-app/)
 
 Automatically discover and wire hookable files (`routes.js`, `create.js`, `read.js`, `update.js`, `delete.js`, and more) straight into **`app.js`** inside `process.cwd()` — **zero hardcoded route maps**, driven completely by [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) snippets and [`estree-printer`](https://github.com/keshavsoft/estree-printer).
 
